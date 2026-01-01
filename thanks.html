@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Forever 💖</title>
+
+<style>
+*{box-sizing:border-box;}
+
+body{
+    margin:0;
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#fdeff9,#ec38bc,#7303c0);
+    background-size:300% 300%;
+    animation:bgMove 10s ease infinite;
+    font-family:"Segoe UI", Arial, sans-serif;
+    overflow:hidden;
+}
+
+@keyframes bgMove{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+.card{
+    width:94%;
+    max-width:420px;
+    background:rgba(255,255,255,0.95);
+    padding:30px 24px;
+    border-radius:30px;
+    text-align:center;
+    box-shadow:0 25px 50px rgba(0,0,0,0.15);
+    animation:rise 1.6s ease;
+    z-index:2;
+}
+
+@keyframes rise{
+    from{opacity:0;transform:translateY(70px);}
+    to{opacity:1;transform:translateY(0);}
+}
+
+h2{font-size:26px;margin:10px 0;color:#333;}
+
+p{
+    font-size:16.5px;
+    line-height:1.8;
+    color:#444;
+}
+
+.question{
+    margin-top:22px;
+    font-size:22px;
+    font-weight:600;
+    color:#e91e63;
+    animation:heartbeat 1.5s infinite;
+}
+
+@keyframes heartbeat{
+    0%,100%{transform:scale(1);}
+    50%{transform:scale(1.12);}
+}
+
+.buttons{
+    margin-top:26px;
+    display:flex;
+    gap:12px;
+}
+
+button{
+    flex:1;
+    padding:14px;
+    font-size:18px;
+    border:none;
+    border-radius:28px;
+    color:white;
+    cursor:pointer;
+}
+
+.yes{
+    background:linear-gradient(135deg,#ff6a88,#ff99ac);
+}
+
+.no{
+    background:#ccc;
+    color:#333;
+}
+
+#plea{
+    display:none;
+    margin-top:18px;
+    font-size:18px;
+    color:#e91e63;
+    animation:fadeIn 1s ease;
+}
+
+@keyframes fadeIn{
+    from{opacity:0;}
+    to{opacity:1;}
+}
+
+/* HEART RAIN */
+.heart{
+    position:fixed;
+    top:-20px;
+    font-size:24px;
+    animation:fall linear forwards;
+    z-index:1;
+}
+
+@keyframes fall{
+    to{
+        transform:translateY(110vh);
+        opacity:0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h2>Thank You 💖</h2>
+
+    <p>
+        Thank you for coming into my life 🌸  
+        For the love, the care, and the moments  
+        that made my world brighter ✨  
+        I truly cherish you ❤️
+    </p>
+
+    <div class="question">
+        Will you be my forever? 💍❤️
+    </div>
+
+    <div class="buttons">
+        <button class="yes" onclick="sayYes()">Yes 💖</button>
+        <button class="no" onclick="sayNo()">No 🙈</button>
+    </div>
+
+    <div id="plea">Please think again 🥺❤️</div>
+</div>
+
+<script>
+let heartInterval;
+
+function sayYes(){
+    document.getElementById("plea").style.display="none";
+    if(heartInterval) return;
+
+    heartInterval = setInterval(createHeart, 300);
+}
+
+function sayNo(){
+    document.getElementById("plea").style.display="block";
+}
+
+function createHeart(){
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random()*100 + "vw";
+    heart.style.animationDuration = (3 + Math.random()*3) + "s";
+    document.body.appendChild(heart);
+
+    setTimeout(()=>heart.remove(),6000);
+}
+</script>
+
+</body>
+</html>

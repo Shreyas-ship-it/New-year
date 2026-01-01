@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>I'm Sorry 💔</title>
+
+<style>
+*{box-sizing:border-box;}
+
+body{
+    margin:0;
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#dfe9f3,#ffffff);
+    font-family:Arial, sans-serif;
+}
+
+.card{
+    width:94%;
+    max-width:420px;
+    background:#fff;
+    padding:26px 22px;
+    border-radius:24px;
+    text-align:center;
+    animation:fadeInUp 1.2s ease;
+}
+
+@keyframes fadeInUp{
+    from{opacity:0;transform:translateY(40px);}
+    to{opacity:1;transform:translateY(0);}
+}
+
+h2{
+    font-size:24px;
+    margin-bottom:14px;
+}
+
+p{
+    font-size:16px;
+    line-height:1.7;
+    color:#444;
+}
+
+.emoji{
+    font-size:28px;
+    animation:softPulse 2s infinite;
+}
+
+@keyframes softPulse{
+    0%,100%{transform:scale(1);}
+    50%{transform:scale(1.08);}
+}
+
+button{
+    margin-top:22px;
+    width:100%;
+    padding:14px;
+    font-size:18px;
+    border:none;
+    border-radius:26px;
+    background:linear-gradient(135deg,#ff6a88,#ff99ac);
+    color:white;
+    animation:pulse 2s infinite;
+}
+
+@keyframes pulse{
+    0%,100%{transform:scale(1);}
+    50%{transform:scale(1.05);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <div class="emoji">💔🙏</div>
+
+    <h2>I’m Sorry</h2>
+
+    <p>
+        I’m sorry for all the mistakes I made this year.
+        I'm sorry for being the person you don't want,
+        I'm sorry for all disappointment,
+        I'm sorry for all the things I ever did.
+        This new year I promise you one thing to love 
+        you more than before. I love you....
+
+    <button onclick="location.href='thanks.html'">
+        Continue ➡️
+    </button>
+</div>
+
+</body>
+</html>

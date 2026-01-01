@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kro complete XO</title>
+
+<style>
+*{box-sizing:border-box;}
+
+body{
+    margin:0;
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#fbc2eb,#a6c1ee);
+    font-family:Arial, sans-serif;
+}
+
+.card{
+    width:94%;
+    max-width:420px;
+    background:#fff;
+    padding:22px;
+    border-radius:22px;
+    text-align:center;
+    animation:fadeIn 1s ease;
+}
+
+@keyframes fadeIn{
+    from{opacity:0;transform:scale(.9);}
+    to{opacity:1;transform:scale(1);}
+}
+
+h2{
+    font-size:24px;
+    margin-bottom:8px;
+}
+
+.status{
+    font-size:16px;
+    margin-bottom:14px;
+}
+
+.board{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:10px;
+    margin:18px 0;
+}
+
+.cell{
+    width:100%;
+    aspect-ratio:1/1;
+    background:#f7f7f7;
+    border-radius:16px;
+    font-size:42px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    cursor:pointer;
+    transition:transform .2s;
+}
+
+.cell:active{
+    transform:scale(0.95);
+}
+
+#continueBtn{
+    display:none;
+    margin-top:16px;
+    width:100%;
+    padding:14px;
+    font-size:18px;
+    border:none;
+    border-radius:26px;
+    background:linear-gradient(135deg,#ff6a88,#ff99ac);
+    color:white;
+}
+
+.restart{
+    margin-top:8px;
+    padding:10px 22px;
+    border:none;
+    border-radius:22px;
+    background:#ddd;
+    font-size:16px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h2>Prio vs bot🤖💖</h2>
+    <div class="status" id="status">Your turn ❌</div>
+
+    <div class="board" id="board">
+        <div class="cell"></div><div class="cell"></div><div class="cell"></div>
+        <div class="cell"></div><div class="cell"></div><div class="cell"></div>
+        <div class="cell"></div><div class="cell"></div><div class="cell"></div>
+    </div>
+
+    <button class="restart" onclick="restartGame()">Restart 🔄</button>
+
+    <button id="continueBtn" onclick="location.href='note.html'">
+        Continue ➡️
+    </button>
+</div>
+
+<script>
+const cells = document.querySelectorAll(".cell");
+const statusText = document.getElementById("status");
+const continueBtn = document.getElementById("continueBtn");
+
+let board = Array(9).fill("");
+let gameActive = true;
+
+const human = "❌";
+const ai = "⭕";
+
+const winPatterns = [
+  [0,1,2],[3,4,5],[6,7,8],
+  [0,3,6],[1,4,7],[2,5,8],
+  [0,4,8],[2,4,6]
+];
+
+cells.forEach((cell, index) => {
+    cell.addEventListener("click", () => playerMove(index));
+});
+
+function playerMove(index){
+    if(board[index] || !gameActive) return;
+
+    board[index] = human;
+    cells[index].textContent = human;
+
+    if(checkWin(human)){
+        endGame("You win! 😍🎉");
+        return;
+    }
+
+    if(isDraw()){
+        endGame("It's a draw 😄");
+        return;
+    }
+
+    statusText.textContent = "Love Bot thinking... 🤖";
+
+    setTimeout(aiMove, 500);
+}
+
+function aiMove(){
+    if(!gameActive) return;
+
+    const emptyCells = board
+        .map((v,i) => v === "" ? i : null)
+        .filter(v => v !== null);
+
+    const move = emptyCells[Math.floor(Math.random() * emptyCells.length)];
+    board[move] = ai;
+    cells[move].textContent = ai;
+
+    if(checkWin(ai)){
+        endGame("Love Bot wins 😘🤖");
+        return;
+    }
+
+    if(isDraw()){
+        endGame("It's a draw 😄");
+        return;
+    }
+
+    statusText.textContent = "Your turn ❌";
+}
+
+function checkWin(player){
+    return winPatterns.some(pattern =>
+        pattern.every(i => board[i] === player)
+    );
+}
+
+function isDraw(){
+    return board.every(cell => cell);
+}
+
+function endGame(message){
+    gameActive = false;
+    statusText.textContent = message;
+    continueBtn.style.display = "block";
+}
+
+function restartGame(){
+    board.fill("");
+    cells.forEach(cell => cell.textContent = "");
+    gameActive = true;
+    statusText.textContent = "Your turn ❌";
+    continueBtn.style.display = "none";
+}
+</script>
+
+</body>
+</html>
